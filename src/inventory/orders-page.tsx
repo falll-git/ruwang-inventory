@@ -150,7 +150,11 @@ export function OrdersPage() {
               key: "number",
               label: "Nomor PO",
               sort: (p) => p.number,
-              render: (p) => <TextLink onClick={() => navigate("orders", p.id)}>{p.number}</TextLink>,
+              render: (p) => (
+                <TextLink className="table-reference" onClick={() => navigate("orders", p.id)}>
+                  {p.number}
+                </TextLink>
+              ),
             },
             {
               key: "partner",

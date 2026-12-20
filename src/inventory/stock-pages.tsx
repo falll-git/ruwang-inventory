@@ -308,6 +308,7 @@ function StockDetail({ row }: { row: StockRow }) {
         subtitle="Saldo fisik termasuk barang dalam kondisi khusus. Lot layak diprioritaskan berdasarkan kedaluwarsa (FEFO)."
       >
         <DataTable
+          mobile="cards"
           rows={row.buckets}
           rowKey={(b) => b.lotId + "-" + b.condition}
           pagination={false}
@@ -319,9 +320,10 @@ function StockDetail({ row }: { row: StockRow }) {
             {
               key: "action",
               label: "Aksi",
+              actions: true,
               render: (b) =>
                 canEdit ? (
-                  <Button variant="ghost" onClick={() => setBucket(b)}>
+                  <Button variant="table" onClick={() => setBucket(b)}>
                     Ubah kondisi
                   </Button>
                 ) : null,
@@ -1111,10 +1113,15 @@ export function AlarmPage() {
             {
               key: "action",
               label: "Aksi",
+              actions: true,
               render: (a) => (
-                <TextLink onClick={() => navigate("alarms", a.id)}>
-                  Tinjau <ArrowRight size={14} />
-                </TextLink>
+                <Button
+                  variant="table"
+                  aria-label={"Tinjau alarm " + itemName(db, a.itemId)}
+                  onClick={() => navigate("alarms", a.id)}
+                >
+                  Tinjau <ArrowRight aria-hidden="true" />
+                </Button>
               ),
             },
           ]}

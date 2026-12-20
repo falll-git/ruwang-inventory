@@ -42,7 +42,7 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: LucideIcon;
-  variant?: "primary" | "secondary" | "ghost" | "danger" | "success";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "table";
   children?: ReactNode;
 }) {
   return (
@@ -376,6 +376,7 @@ export type Column<T> = {
   render: (row: T) => ReactNode;
   sort?: (row: T) => string | number;
   align?: "right" | "center";
+  actions?: boolean;
 };
 export function DataTable<T>({
   rows,
@@ -467,6 +468,7 @@ export function DataTable<T>({
                   role="columnheader"
                   scope="col"
                   data-column={c.key}
+                  data-actions={c.actions || undefined}
                   className={c.align === "right" ? "align-right" : c.align === "center" ? "align-center" : ""}
                   aria-sort={sort?.key === c.key ? (sort.asc ? "ascending" : "descending") : undefined}
                 >
@@ -517,6 +519,7 @@ export function DataTable<T>({
                     key={c.key}
                     data-column={c.key}
                     data-label={c.label}
+                    data-actions={c.actions || undefined}
                     className={
                       c.align === "right" ? "align-right" : c.align === "center" ? "align-center" : ""
                     }
@@ -697,9 +700,17 @@ export function DetailPair({ label, children }: { label: string; children: React
     </div>
   );
 }
-export function TextLink({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+export function TextLink({
+  onClick,
+  children,
+  className,
+}: {
+  onClick: () => void;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <button type="button" className="text-link" onClick={onClick}>
+    <button type="button" className={className ? "text-link " + className : "text-link"} onClick={onClick}>
       {children}
     </button>
   );

@@ -140,6 +140,7 @@ export function SettingsPage() {
               )}
             </div>
             <DataTable
+              mobile="cards"
               rows={db.locations.filter(
                 (l) =>
                   l.orgId === session.orgId &&
@@ -165,10 +166,11 @@ export function SettingsPage() {
                 {
                   key: "act",
                   label: "Aksi",
+                  actions: true,
                   render: (l) =>
                     owner ? (
                       <div className="row-actions">
-                        <Button icon={Edit3} variant="ghost" onClick={() => setLocationForm(l)}>
+                        <Button icon={Edit3} variant="table" onClick={() => setLocationForm(l)}>
                           Edit
                         </Button>
                         <Button
@@ -257,6 +259,7 @@ export function SettingsPage() {
               Owner melalui pengaturan lokasi.
             </AlertBox>
             <DataTable
+              mobile="cards"
               rows={scopedLocations(db, session)}
               rowKey={(l) => l.id}
               columns={[
@@ -280,9 +283,10 @@ export function SettingsPage() {
                 {
                   key: "action",
                   label: "Aksi",
+                  actions: true,
                   render: (l) =>
                     owner ? (
-                      <Button variant="ghost" onClick={() => setLocationForm(l)}>
+                      <Button variant="table" onClick={() => setLocationForm(l)}>
                         Ubah jam
                       </Button>
                     ) : null,

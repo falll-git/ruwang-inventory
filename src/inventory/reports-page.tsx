@@ -620,7 +620,12 @@ export function ReportsPage() {
               ) : r.link &&
                 ((headers.includes("Dokumen") && h === "Dokumen") ||
                   (!headers.includes("Dokumen") && h === "Barang")) ? (
-                <TextLink onClick={() => navigate(r.link!.page, r.link!.id)}>{String(r.cells[h])}</TextLink>
+                <TextLink
+                  className={h === "Dokumen" ? "table-reference" : undefined}
+                  onClick={() => navigate(r.link!.page, r.link!.id)}
+                >
+                  {String(r.cells[h])}
+                </TextLink>
               ) : typeof r.cells[h] === "number" ? (
                 fmt(r.cells[h] as number)
               ) : (

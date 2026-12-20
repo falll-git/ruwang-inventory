@@ -146,10 +146,15 @@ function RelationsList({ mode }: { mode: "store" | "supplier" | "platform" }) {
             {
               key: "action",
               label: "Aksi",
+              actions: true,
               render: (r) => (
-                <TextLink onClick={() => navigate(page, r.id)}>
-                  Detail <ArrowRight size={14} />
-                </TextLink>
+                <Button
+                  variant="table"
+                  aria-label={"Detail hubungan " + orgName(db, mode === "supplier" ? r.storeId : r.supplierId)}
+                  onClick={() => navigate(page, r.id)}
+                >
+                  Detail <ArrowRight aria-hidden="true" />
+                </Button>
               ),
             },
           ]}
@@ -255,6 +260,7 @@ function RelationDetail({
           subtitle="Verifikasi pemetaan SKU supplier ke barang katalog toko."
         >
           <DataTable
+            mobile="cards"
             rows={offers}
             rowKey={(o) => o.id}
             columns={[
@@ -291,9 +297,10 @@ function RelationDetail({
               {
                 key: "action",
                 label: "Aksi",
+                actions: true,
                 render: (o) =>
                   editable && r.status === "Aktif" ? (
-                    <Button onClick={() => setMapping(o)}>Petakan SKU</Button>
+                    <Button variant="table" onClick={() => setMapping(o)}>Petakan SKU</Button>
                   ) : null,
               },
             ]}
@@ -532,9 +539,10 @@ export function OffersPage() {
             {
               key: "action",
               label: "Aksi",
+              actions: true,
               render: (o) => (
                 <div className="row-actions">
-                  <Button variant="ghost" icon={Edit3} onClick={() => setEdit(o)}>
+                  <Button variant="table" icon={Edit3} onClick={() => setEdit(o)}>
                     Edit
                   </Button>
                   <Button
@@ -888,6 +896,7 @@ export function MemberTable({ rows, platform = false }: { rows: Member[]; platfo
   return (
     <>
       <DataTable
+        mobile="cards"
         rows={rows}
         rowKey={(m) => m.id}
         columns={[
@@ -923,10 +932,11 @@ export function MemberTable({ rows, platform = false }: { rows: Member[]; platfo
           {
             key: "action",
             label: "Aksi",
+            actions: true,
             render: (m) =>
               m.id !== session.userId && (platform || ["owner", "supplier"].includes(session.role)) ? (
                 <div className="row-actions">
-                  <Button variant="ghost" onClick={() => setEdit(m)}>
+                  <Button variant="table" onClick={() => setEdit(m)}>
                     Edit
                   </Button>
                   <Button
