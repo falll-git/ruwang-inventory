@@ -1,0 +1,17 @@
+/node_modules/
+/.next/
+/out/
+/tsconfig.tsbuildinfo
+/output/
+/.playwright-cli/
+*.log
+.env*
+
+# Generated files and local review output
+/.vercel/
+/playwright-report/
+/test-results/
+next-env.d.ts
+
+# Local design explorations kept as references
+/docs/design-concepts/
